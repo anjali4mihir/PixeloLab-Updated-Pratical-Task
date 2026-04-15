@@ -1,0 +1,85 @@
+.c-banner {
+    position: relative;
+    min-height: 80rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: $interface-white;
+    overflow: hidden;
+
+    &:after {
+        content: "";
+        background-color: rgba($interface-black, 0.3);
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+    .o-header1 {
+        @media (max-width: 480px) {
+            font-size: 6rem;
+            line-height: 1;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        min-height: 60rem;
+    }
+
+    @media (max-width: 640px) {
+        min-height: 60rem;
+    }
+
+    &__bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+
+        &:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba($interface-black, 0.4); 
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__content {
+        max-width: 80rem;
+        margin: 0 auto;
+        gap: 3rem;
+        display: flex;
+        flex-direction: column;
+
+        @media (max-width: 1024px) {
+            gap: 2rem;
+        }
+    }
+
+    &__text {
+        font-size: 1.6rem;
+        font-weight: 500;
+        line-height: 1.8;
+        color: $interface-white;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}

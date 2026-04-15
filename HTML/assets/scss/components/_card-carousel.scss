@@ -1,0 +1,127 @@
+.c-info-carousel {
+    padding-bottom: 10rem;
+
+    @media (max-width: 1280px) {
+        padding-bottom: 5rem;
+    }
+
+    @media (max-width: 767px) {
+        padding-bottom: 7rem;
+    }
+
+    #info-slider  {
+        padding-left: calc((100% - 132rem) / 2);
+
+        @media (max-width: 1280px) {
+            padding-left: 2rem;
+        }
+    }
+    
+    .c-nav-btn {
+        width: 4.4rem;
+        height: 4.4rem;
+        border-radius: 50%;
+        border: 1px solid rgba($interface-white, 0.3);
+        background: transparent;
+        color: $interface-white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;       
+    }
+}
+
+.c-info-card {
+    &__image {
+        position: relative;
+        height: 60rem;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        cursor: pointer;
+        
+        @media (max-width: 1536px) {
+            height: 50rem;
+        }
+
+        @media (max-width: 1280px) {
+            height: 40rem;
+        }
+
+        
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__overlay {
+        position: absolute;
+        background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5));
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        text-align: center;
+        bottom: 0;
+        width: 100%;
+
+        @media (max-width: 767px) {
+            background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.8));
+        }
+    }
+
+    &__title {
+        color: $interface-secondary;
+        font-size: 2.4rem;
+        font-weight: 500;
+        transition: transform 0.5s ease;
+
+        @media (max-width: 1024px) {
+            font-size: 2rem;
+            line-height: 1.5;
+        }
+    }
+
+    .o-button-outline {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px); 
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+        pointer-events: none; 
+    }
+
+    &:hover {
+        .o-button-outline {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(-30px);
+            pointer-events: auto;
+        }
+
+        .c-info-card__title {
+            transform: translateY(-50px);
+        }
+    }
+}
+
+.o-button-outline {
+    border: 1px solid $interface-white;
+    color: $interface-white;
+    border-radius: 5rem;
+    text-decoration: none;
+    font-size: 1.6rem;
+    transition: 0.5s;
+    background: transparent;
+    font-weight: bold;
+
+    @media (max-width: 767px) { 
+        padding: 1.5rem 2rem;
+    }
+
+    &:hover {
+        background: $interface-white;
+        color: $interface-primary;
+    }
+}

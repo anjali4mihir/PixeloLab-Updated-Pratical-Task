@@ -1,0 +1,103 @@
+
+.c-product-carousel__bottom {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 3rem;
+    position: relative;
+
+    @media (max-width: 767px) {
+        margin-top: 2rem;
+    }
+}
+
+// PROGRESS BAR
+.c-product-carousel__progress {
+    height: 0.3rem;
+    border-radius: 10px;
+    background-color: rgba($interface-secondary, 0.3);
+    overflow: hidden;
+    width: 87%;
+    margin: auto;
+    margin-top: 3.4rem;
+
+    @media (max-width: 1024px) {
+        width: 80%;
+    }
+
+    @media (max-width: 767px) {
+        margin-top: 3.8rem;
+        width: 75%;
+    }
+
+    @media (max-width: 480px) {
+        width: 64%;
+    }
+
+    @media (max-width: 400px) {
+        width: 56%;
+    }
+
+    @media (max-width: 320px) {
+        width: 50%;
+    }
+}
+.c-product-carousel__progress-bar {
+    height: 100%;
+    width: 0;
+    background-color: rgba($interface-secondary, 1);
+    transition: width 0.3s ease;
+    border-radius: 1rem;
+}
+
+.c-product-carousel__arrows {
+    display: flex;
+    gap: 1rem;
+    position: absolute;
+    top: 50%; 
+    width: 100%;
+    transform: translateY(-50%);
+    z-index: 10;
+    pointer-events: none; 
+    
+    .splide__arrow {
+        pointer-events: auto; 
+        position: absolute;
+        transform: none;
+        color: #fff;
+        opacity: 1;
+        width: 4rem;
+        height: 4rem;
+        border-radius: 3rem;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(-90deg, #ee2988, #4511ff);
+        transition: all 0.3s ease;
+        background: transparent !important; 
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+            background: linear-gradient(90deg, #ee2988, #4511ff);
+            transform: scale(1.1);
+        }
+
+        svg {
+            fill: white;
+            width: 2rem;
+            height: 2rem;
+        }
+    }
+}
+.splide__track, .splide__list {
+    overflow: visible;
+}

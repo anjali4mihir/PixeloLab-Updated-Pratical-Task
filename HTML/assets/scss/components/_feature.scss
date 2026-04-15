@@ -1,0 +1,114 @@
+.c-feature-section {
+    background-color: $interface-primary;
+    color: $interface-white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 8rem;
+    padding-top: 8rem;
+
+    @media (max-width: 768px) {
+        padding: 6rem 0;
+    }
+
+    .c-product-carousel__bottom {
+        display: none;
+
+        @media (max-width: 767px) {
+            display: flex;
+        }
+    }
+}
+
+.c-feature-grid {
+    @media (min-width: 769px) {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 40px;
+        text-align: center;
+        transform: none !important; 
+        width: 100% !important;
+    }
+
+    @media (max-width: 768px) {
+        display: flex; 
+        
+        .c-feature-item {
+            flex-shrink: 0;
+            width: calc(80% - 2rem); 
+            margin-right: 2rem;
+            max-width: 200px;
+        }
+    }
+}
+
+.c-feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    width: 100% !important;
+    text-align: center;
+
+    @media (max-width: 1024px) {
+        gap: 2rem;
+    }
+
+    &__icon {
+        width: 8rem;
+        height: 8rem;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__title {
+        font-size: 2rem;
+        font-weight: 500;
+        line-height: 1.5;
+        color: $interface-secondary;
+    }
+
+    &__description {
+        font-size: 1.6rem;
+        font-weight: 500;
+        line-height: 1.5;
+        color: $interface-secondary;
+    }
+
+    &__link {
+        font-size: 1.6rem;
+        font-weight: bold;
+        line-height: 1.8;
+        color: $interface-secondary;
+        position: relative;
+        padding-bottom: 1.5rem;
+
+        @media (max-width: 767px) {
+            font-size: 1.6rem;
+            padding-bottom: 1rem;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 100%; 
+            height: 1px;
+            background-color: $interface-secondary;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        &:hover::after {
+            width: 120%;
+        }
+    }
+}
+
+

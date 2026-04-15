@@ -261,10 +261,10 @@ document.querySelectorAll('.splide').forEach(sliderEl => {
             pagination: false,
             speed: 800,
             easing: 'ease',
-            focus: 'left', // ✅ important fix
+            focus: 'left',
             trimSpace: true,
             rewind: false,
-            autoWidth: false, // ✅ ensure fixed calculation
+            autoWidth: false,
             dragMinThreshold: {
                 mouse: 0,
                 touch: 0,
@@ -308,7 +308,6 @@ document.querySelectorAll('.splide').forEach(sliderEl => {
             updateProgress();
         });
 
-        // ✅ resize fix
         let resizeTimer;
         window.addEventListener('resize', () => {
             clearTimeout(resizeTimer);
